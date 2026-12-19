@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pbp-incidents"
+version = "0.3.0"
+description = "Database and tooling for NBA PBP-unrecorded events: taxonomy, L2M scraper, breaking-event absorption, summaries"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+pbpctl = "pbp_incidents.cli:main"
+
+[tool.setuptools]
+packages = ["pbp_incidents"]

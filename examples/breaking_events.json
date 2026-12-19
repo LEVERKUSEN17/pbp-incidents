@@ -1,0 +1,179 @@
+{
+  "batch_id": "example-batch-2026-12-19",
+  "events": [
+    {
+      "schema_version": "1.0",
+      "event_key": "example-arena-object-001",
+      "game_id": "EXAMPLE-20261219-BOS",
+      "game": {
+        "league": "NBA",
+        "season": "2026-27",
+        "game_date": "2026-12-19T00:30:00Z",
+        "home_team": "Celtics",
+        "home_abbr": "BOS",
+        "away_team": "Jazz",
+        "away_abbr": "UTA",
+        "home_score": 144,
+        "away_score": 129,
+        "status": "final",
+        "venue": "TD Garden"
+      },
+      "occurred": {
+        "period": 4,
+        "clock": "00:52.5",
+        "wallclock": "2026-12-19T02:31:00Z",
+        "possession_team": "BOS"
+      },
+      "team_abbr": "BOS",
+      "players": {
+        "primary": "Example Player",
+        "involved": ["Example Player"]
+      },
+      "classification": {
+        "category": "crowd_environment",
+        "subcategory": "objects",
+        "type": "crowd_environment.object_thrown",
+        "pbp_recorded": false
+      },
+      "assessment": {
+        "whistle_called": false,
+        "severity": "high"
+      },
+      "description": "EXAMPLE: An object was thrown onto the court during a stoppage; play was briefly interrupted.",
+      "context": {
+        "score_away": 126,
+        "score_home": 144
+      },
+      "source": {
+        "source_type": "video_review",
+        "url": "https://example.com/clip/arena-object",
+        "confidence": "medium",
+        "verification_status": "unverified",
+        "video_url": "https://example.com/video/arena-object",
+        "video_start": "00:12",
+        "video_end": "00:24"
+      },
+      "is_breaking": true,
+      "event_status": "open",
+      "tags": ["breaking", "crowd", "object"],
+      "evidence": [
+        {
+          "source_type": "video_review",
+          "url": "https://example.com/clip/arena-object",
+          "video_url": "https://example.com/video/arena-object",
+          "video_start": "00:12",
+          "video_end": "00:24",
+          "credibility": "medium",
+          "is_primary": true
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0",
+      "event_key": "example-arena-object-001-corroboration",
+      "game_id": "EXAMPLE-20261219-BOS",
+      "occurred": {
+        "period": 4,
+        "clock": "00:52.5"
+      },
+      "team_abbr": "BOS",
+      "players": {
+        "primary": "Example Player"
+      },
+      "classification": {
+        "category": "crowd_environment",
+        "subcategory": "objects",
+        "type": "crowd_environment.object_thrown",
+        "pbp_recorded": false
+      },
+      "assessment": {
+        "whistle_called": false,
+        "severity": "high"
+      },
+      "description": "EXAMPLE UPDATE: Arena staff confirmed a fan threw an object onto the court; play resumed after cleanup.",
+      "source": {
+        "source_type": "news",
+        "url": "https://example.com/news/arena-object",
+        "published_at": "2026-12-19T03:10:00Z",
+        "confidence": "high",
+        "verification_status": "corroborated"
+      },
+      "event_status": "monitoring",
+      "tags": ["crowd", "object", "corroborated"],
+      "evidence": [
+        {
+          "source_type": "news",
+          "url": "https://example.com/news/arena-object",
+          "title": "EXAMPLE: Fan throws object onto court",
+          "publisher": "Example Sports",
+          "quote": "Play was briefly halted while staff removed the object.",
+          "credibility": "high"
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0",
+      "event_key": "example-protest-001",
+      "game_id": "EXAMPLE-20261219-BOS",
+      "occurred": {
+        "period": 4,
+        "clock": "01:25.8"
+      },
+      "team_abbr": "BOS",
+      "players": {
+        "primary": "Example Guard",
+        "opponent": "Example Defender"
+      },
+      "classification": {
+        "category": "player_conduct",
+        "subcategory": "protest",
+        "type": "player_conduct.player_protest",
+        "pbp_recorded": false
+      },
+      "assessment": {
+        "whistle_called": false,
+        "severity": "medium"
+      },
+      "description": "EXAMPLE: Player threw both hands up and argued with the official after no foul was called on a jump shot.",
+      "is_breaking": false,
+      "source": {
+        "source_type": "video_review",
+        "url": "https://example.com/clip/protest",
+        "confidence": "medium",
+        "verification_status": "unverified",
+        "video_url": "https://example.com/video/protest",
+        "video_start": "00:05",
+        "video_end": "00:09"
+      },
+      "tags": ["protest", "no-call"]
+    },
+    {
+      "schema_version": "1.0",
+      "event_key": "example-security-001",
+      "game_id": "EXAMPLE-20261219-BOS",
+      "occurred": {
+        "period": 4,
+        "clock": "00:30.0"
+      },
+      "classification": {
+        "category": "security_safety",
+        "subcategory": "emergency",
+        "type": "security_safety.evacuation_lockdown",
+        "pbp_recorded": false
+      },
+      "assessment": {
+        "whistle_called": false
+      },
+      "description": "EXAMPLE: Arena evacuation announcement caused a temporary stoppage in play.",
+      "is_breaking": true,
+      "event_status": "open",
+      "source": {
+        "source_type": "official_statement",
+        "url": "https://example.com/statement",
+        "confidence": "high",
+        "verification_status": "official"
+      },
+      "tags": ["breaking", "security", "evacuation"]
+    }
+  ]
+}

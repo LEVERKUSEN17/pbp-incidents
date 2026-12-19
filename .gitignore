@@ -1,6 +1,10 @@
 *.db
 *.db-shm
 *.db-wal
+*.db.bak
 __pycache__/
 *.pyc
 .env
+bin/
+dist/
+.pytest_cache/

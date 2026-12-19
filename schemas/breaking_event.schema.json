@@ -1,0 +1,499 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/LEVERKUSEN17/pbp-incidents/schemas/breaking_event.schema.json",
+  "title": "PBP-Unrecorded Breaking Event Payload",
+  "description": "Precise JSON parameter contract for accepting/absorbing PBP-unrecorded and breaking events. Param groups: identity (game/event keys), occurrence (time), participants, classification (category/subcategory/type), assessment (ruling/severity), source, evidence, context, status/tags.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/event"
+    },
+    {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/event"
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "events"
+      ],
+      "properties": {
+        "batch_id": {
+          "type": "string"
+        },
+        "received_at": {
+          "type": "string"
+        },
+        "events": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/event"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "game_id",
+        "classification",
+        "description",
+        "source"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "event_key": {
+          "type": "string",
+          "description": "Caller-supplied idempotency/update key."
+        },
+        "source_key": {
+          "type": "string",
+          "description": "Optional explicit unique key; defaults to event_key."
+        },
+        "game_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "game": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "game_id": {
+              "type": "string"
+            },
+            "league": {
+              "type": "string",
+              "default": "NBA"
+            },
+            "season": {
+              "type": "string"
+            },
+            "game_date": {
+              "type": "string"
+            },
+            "home_team": {
+              "type": "string"
+            },
+            "home_abbr": {
+              "type": "string"
+            },
+            "away_team": {
+              "type": "string"
+            },
+            "away_abbr": {
+              "type": "string"
+            },
+            "home_score": {
+              "type": "integer"
+            },
+            "away_score": {
+              "type": "integer"
+            },
+            "status": {
+              "type": "string"
+            },
+            "venue": {
+              "type": "string"
+            },
+            "espn_event_id": {
+              "type": "string"
+            },
+            "external_ids": {
+              "type": "object"
+            },
+            "source_url": {
+              "type": "string"
+            },
+            "notes": {
+              "type": "string"
+            }
+          }
+        },
+        "occurred": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "period": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "clock": {
+              "type": "string",
+              "description": "Game clock, e.g. 01:25.8"
+            },
+            "wallclock": {
+              "type": "string",
+              "description": "Real-world timestamp/clock, e.g. 2026-12-19T02:31:00Z"
+            },
+            "occurred_at": {
+              "type": "string"
+            },
+            "possession_team": {
+              "type": "string"
+            },
+            "team_abbr": {
+              "type": "string"
+            }
+          }
+        },
+        "team_abbr": {
+          "type": "string"
+        },
+        "players": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "primary": {
+              "type": "string"
+            },
+            "opponent": {
+              "type": "string"
+            },
+            "involved": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "official": {
+          "type": "string"
+        },
+        "classification": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "subcategory",
+            "type",
+            "pbp_recorded"
+          ],
+          "properties": {
+            "category": {
+              "type": "string",
+              "enum": [
+                "officiating",
+                "player_conduct",
+                "game_operations",
+                "injury_medical",
+                "crowd_environment",
+                "broadcast_technology",
+                "security_safety",
+                "league_administrative",
+                "other"
+              ]
+            },
+            "subcategory": {
+              "type": "string",
+              "enum": [
+                "altercation",
+                "assessment",
+                "clock_scoring",
+                "delay",
+                "display",
+                "eligibility",
+                "emergency",
+                "equipment_facility",
+                "external",
+                "fan_interference",
+                "feed",
+                "foul_no_call",
+                "incident",
+                "injury",
+                "mechanics",
+                "misc",
+                "objects",
+                "other",
+                "protest",
+                "protocol",
+                "review",
+                "rules",
+                "statement",
+                "stoppage",
+                "system",
+                "technical_no_call",
+                "unsporting",
+                "venue",
+                "violation_no_call"
+              ]
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "broadcast_technology.broadcast_feed_issue",
+                "broadcast_technology.other",
+                "broadcast_technology.scoreboard_video_issue",
+                "broadcast_technology.technology_failure",
+                "crowd_environment.arena_facility_issue",
+                "crowd_environment.chant_or_distraction",
+                "crowd_environment.fan_interference",
+                "crowd_environment.object_thrown",
+                "crowd_environment.other",
+                "crowd_environment.weather_external",
+                "game_operations.court_condition",
+                "game_operations.delay_of_game",
+                "game_operations.equipment_issue",
+                "game_operations.game_clock_scorer_error",
+                "game_operations.other",
+                "game_operations.replay_review_delay",
+                "game_operations.shot_clock_malfunction",
+                "injury_medical.blood_rule",
+                "injury_medical.concussion_protocol",
+                "injury_medical.injury_event",
+                "injury_medical.medical_stoppage",
+                "injury_medical.other",
+                "league_administrative.eligibility_roster_issue",
+                "league_administrative.other",
+                "league_administrative.postgame_statement",
+                "league_administrative.protocol_violation",
+                "league_administrative.rule_interpretation_dispute",
+                "officiating.correct_non_call",
+                "officiating.incorrect_non_call",
+                "officiating.missed_technical",
+                "officiating.official_positioning_issue",
+                "officiating.other",
+                "officiating.uncalled_foul",
+                "officiating.uncalled_violation",
+                "other.misc",
+                "player_conduct.coach_protest",
+                "player_conduct.flopping_embellishment",
+                "player_conduct.other",
+                "player_conduct.physical_altercation",
+                "player_conduct.player_protest",
+                "player_conduct.taunting_gesture",
+                "player_conduct.unsportsmanlike_not_called",
+                "player_conduct.verbal_altercation",
+                "security_safety.evacuation_lockdown",
+                "security_safety.fan_incident",
+                "security_safety.other",
+                "security_safety.security_stoppage",
+                "security_safety.threat_or_emergency"
+              ]
+            },
+            "pbp_recorded": {
+              "const": false,
+              "description": "Only events outside play-by-play are accepted."
+            }
+          }
+        },
+        "assessment": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "whistle_called": {
+              "type": "boolean",
+              "default": false
+            },
+            "ruling": {
+              "type": "string",
+              "enum": [
+                "CC",
+                "IC",
+                "CNC",
+                "INC"
+              ]
+            },
+            "rule_reference": {
+              "type": "string"
+            },
+            "severity": {
+              "type": "string",
+              "enum": [
+                "info",
+                "low",
+                "medium",
+                "high",
+                "critical"
+              ]
+            },
+            "impact": {
+              "type": "string"
+            },
+            "call_type": {
+              "type": "string"
+            },
+            "difficulty": {
+              "type": "string"
+            }
+          }
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "summary": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "is_breaking": {
+          "type": "boolean"
+        },
+        "event_status": {
+          "type": "string",
+          "enum": [
+            "open",
+            "monitoring",
+            "resolved",
+            "dismissed"
+          ]
+        },
+        "context": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "score_away": {
+              "type": "integer"
+            },
+            "score_home": {
+              "type": "integer"
+            },
+            "possession_team": {
+              "type": "string"
+            }
+          }
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source_type"
+          ],
+          "properties": {
+            "source_type": {
+              "type": "string",
+              "enum": [
+                "l2m_report",
+                "official_statement",
+                "video_review",
+                "news",
+                "social_media",
+                "manual",
+                "fan_report",
+                "broadcast",
+                "other"
+              ]
+            },
+            "url": {
+              "type": "string"
+            },
+            "published_at": {
+              "type": "string"
+            },
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ]
+            },
+            "verification_status": {
+              "type": "string",
+              "enum": [
+                "unverified",
+                "corroborated",
+                "official",
+                "rejected"
+              ]
+            },
+            "video_url": {
+              "type": "string"
+            },
+            "video_start": {
+              "type": "string"
+            },
+            "video_end": {
+              "type": "string"
+            }
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "source_type": {
+                "type": "string",
+                "enum": [
+                  "l2m_report",
+                  "official_statement",
+                  "video_review",
+                  "news",
+                  "social_media",
+                  "manual",
+                  "fan_report",
+                  "broadcast",
+                  "other"
+                ]
+              },
+              "url": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "publisher": {
+                "type": "string"
+              },
+              "author": {
+                "type": "string"
+              },
+              "published_at": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              },
+              "video_url": {
+                "type": "string"
+              },
+              "video_start": {
+                "type": "string"
+              },
+              "video_end": {
+                "type": "string"
+              },
+              "credibility": {
+                "type": "string",
+                "enum": [
+                  "low",
+                  "medium",
+                  "high"
+                ]
+              },
+              "is_primary": {
+                "type": "boolean"
+              },
+              "notes": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "metadata": {
+          "type": "object",
+          "description": "Optional caller metadata; ignored for classification."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,704 @@
+{
+  "version": "1.0",
+  "severity_levels": ["info", "low", "medium", "high", "critical"],
+  "verification_levels": ["unverified", "corroborated", "official", "rejected"],
+  "confidence_levels": ["low", "medium", "high"],
+  "status_levels": ["open", "monitoring", "resolved", "dismissed"],
+  "source_types": [
+    "l2m_report",
+    "official_statement",
+    "video_review",
+    "news",
+    "social_media",
+    "manual",
+    "fan_report",
+    "broadcast",
+    "other"
+  ],
+  "legacy_aliases": {
+    "incorrect_non_call": "officiating.incorrect_non_call",
+    "uncalled_foul": "officiating.uncalled_foul",
+    "uncalled_violation": "officiating.uncalled_violation",
+    "player_protest": "player_conduct.player_protest",
+    "technical_not_called": "officiating.missed_technical",
+    "delay_of_game": "game_operations.delay_of_game",
+    "other": "other.misc"
+  },
+  "categories": [
+    {
+      "code": "officiating",
+      "label": "Officiating & No-Call Assessments",
+      "description": "Referee decisions, notable non-calls, missed violations and mechanics issues outside recorded play-by-play.",
+      "subcategories": [
+        {
+          "code": "foul_no_call",
+          "label": "Foul non-call",
+          "types": [
+            {
+              "code": "officiating.uncalled_foul",
+              "label": "Uncalled Foul",
+              "description": "Foul/contact not whistled, including notable non-calls and player protest situations.",
+              "default_severity": "medium",
+              "breaking_default": false,
+              "pbp_recorded": false
+            }
+          ]
+        },
+        {
+          "code": "violation_no_call",
+          "label": "Violation non-call",
+          "types": [
+            {
+              "code": "officiating.uncalled_violation",
+              "label": "Uncalled Violation",
+              "description": "Travel, carry, lane violation, out-of-bounds, inbound or other violation not whistled.",
+              "default_severity": "medium",
+              "breaking_default": false,
+              "pbp_recorded": false
+            }
+          ]
+        },
+        {
+          "code": "technical_no_call",
+          "label": "Technical / flagrant not assessed",
+          "types": [
+            {
+              "code": "officiating.missed_technical",
+              "label": "Missed Technical / Flagrant",
+              "description": "Technical, flagrant, delay-of-game or unsportsmanlike act not assessed.",
+              "default_severity": "high",
+              "breaking_default": false,
+              "pbp_recorded": false
+            }
+          ]
+        },
+        {
+          "code": "assessment",
+          "label": "Official assessment category",
+          "types": [
+            {
+              "code": "officiating.incorrect_non_call",
+              "label": "Incorrect Non-Call (INC)",
+              "description": "Official review says a non-call was incorrect, where the foul/violation subtype is not separately classified.",
+              "default_severity": "medium",
+              "breaking_default": false,
+              "pbp_recorded": false
+            },
+            {
+              "code": "officiating.correct_non_call",
+              "label": "Correct Non-Call (CNC)",
+              "description": "Official review says a notable non-call was correct, where the foul/violation subtype is not separately classified.",
+              "default_severity": "info",
+              "breaking_default": false,
+              "pbp_recorded": false
+            }
+          ]
+        },
+        {
+          "code": "mechanics",
+          "label": "Officiating mechanics",
+          "types": [
+            {
+              "code": "officiating.official_positioning_issue",
+              "label": "Official Positioning / Mechanics Issue",
+              "description": "Referee positioning, rotation or communication issue not captured as a call.",
+              "default_severity": "low",
+              "breaking_default": false,
+              "pbp_recorded": false
+            }
+          ]
+        },
+        {
+          "code": "other",
+          "label": "Other officiating",
+          "types": [
+            {
+              "code": "officiating.other",
+              "label": "Other Officiating Event",
+              "description": "Other referee-related event outside play-by-play.",
+              "default_severity": "low",
+              "breaking_default": false,
+              "pbp_recorded": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "player_conduct",
+      "label": "Player & Coach Conduct",
+      "description": "Visible protests, altercations, gestures and unsportsmanlike behavior not recorded as a whistle.",
+      "subcategories": [
+        {
+          "code": "protest",
+          "label": "Protest / complaint",
+          "types": [
+            {
+              "code": "player_conduct.player_protest",
+              "label": "Player Protest",
+              "description": "Player visibly protests, complains or gestures about a non-call or officiating decision.",
+              "default_severity": "medium",
+              "breaking_default": false,
+              "pbp_recorded": false
+            },
+            {
+              "code": "player_conduct.coach_protest",
+              "label": "Coach Protest",
+              "description": "Coach visibly protests or complains about a non-call or officiating decision.",
+              "default_severity": "medium",
+              "breaking_default": false,
+              "pbp_recorded": false
+            }
+          ]
+        },
+        {
+          "code": "altercation",
+          "label": "Altercation",
+          "types": [
+            {
+              "code": "player_conduct.verbal_altercation",
+              "label": "Verbal Altercation",
+              "description": "Verbal confrontation or trash talk not whistled.",
+              "default_severity": "medium",
+              "breaking_default": true,
+              "pbp_recorded": false
+            },
+            {
+              "code": "player_conduct.physical_altercation",
+              "label": "Physical Altercation",
+              "description": "Physical confrontation, shove, scuffle or escalation not whistled.",
+              "default_severity": "high",
+              "breaking_default": true,
+              "pbp_recorded": false
+            }
+          ]
+        },
+        {
+          "code": "unsporting",
+          "label": "Unsporting / gamesmanship",
+          "types": [
+            {
+              "code": "player_conduct.flopping_embellishment",
+              "label": "Flopping / Embellishment",
+              "description": "Simulation or embellishment not penalized.",
+              "default_severity": "low",
+              "breaking_default": false,
+              "pbp_recorded": false
+            },
+            {
+              "code": "player_conduct.taunting_gesture",
+              "label": "Taunting Gesture",
+              "description": "Taunt, gesture or unsporting display not penalized.",
+              "default_severity": "low",
+              "breaking_default": false,
+              "pbp_recorded": false
+            },
+            {
+              "code": "player_conduct.unsportsmanlike_not_called",
+              "label": "Unsportsmanlike Act Not Called",
+              "description": "Unsportsmanlike act or bench interaction not assessed.",
+              "default_severity": "medium",
+              "breaking_default": false,
+              "pbp_recorded": false
+            }
+          ]
+        },
+        {
+          "code": "other",
+          "label": "Other conduct",
+          "types": [
+            {
+              "code": "player_conduct.other",
+              "label": "Other Conduct Event",
+              "description": "Other player/coach conduct event outside play-by-play.",
+              "default_severity": "low",
+              "breaking_default": false,
+              "pbp_recorded": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "game_operations",
+      "label": "Game Operations, Delays & Equipment",
+      "description": "Operational interruptions, clock/scoring errors, equipment and replay delays.",
+      "subcategories": [
+        {
+          "code": "delay",
+          "label": "Delay",
+          "types": [
+            {
+              "code": "game_operations.delay_of_game",
+              "label": "Delay of Game",
+              "description": "Delay-of-game action not called or operational delay.",
+              "default_severity": "low",
+              "breaking_default": false,
+              "pbp_recorded": false
+            }
+          ]
+        },
+        {
+          "code": "clock_scoring",
+          "label": "Clock / scoring",
+          "types": [
+            {
+              "code": "game_operations.shot_clock_malfunction",
+              "label": "Shot Clock Malfunction",
+              "description": "Shot clock malfunction or reset issue causing stoppage.",
+              "default_severity": "medium",
+              "breaking_default": true,
+              "pbp_recorded": false
+            },
+            {
+              "code": "game_operations.game_clock_scorer_error",
+              "label": "Game Clock / Scorer Error",
+              "description": "Game clock, scorebook or scorer's table error.",
+              "default_severity": "medium",
+              "breaking_default": false,
+              "pbp_recorded": false
+            }
+          ]
+        },
+        {
+          "code": "equipment_facility",
+          "label": "Equipment / facility",
+          "types": [
+            {
+              "code": "game_operations.equipment_issue",
+              "label": "Equipment Issue",
+              "description": "Rim, net, ball, backboard or equipment problem.",
+              "default_severity": "medium",
+              "breaking_default": true,
+              "pbp_recorded": false
+            },
+            {
+              "code": "game_operations.court_condition",
+              "label": "Court Condition Issue",
+              "description": "Wet floor, court surface or environmental safety issue.",
+              "default_severity": "high",
+              "breaking_default": true,
+              "pbp_recorded": false
+            }
+          ]
+        },
+        {
+          "code": "review",
+          "label": "Replay / review",
+          "types": [
+            {
+              "code": "game_operations.replay_review_delay",
+              "label": "Replay / Review Delay",
+              "description": "Extended replay review delay or review process issue outside normal play-by-play.",
+              "default_severity": "info",
+              "breaking_default": false,
+              "pbp_recorded": false
+            }
+          ]
+        },
+        {
+          "code": "other",
+          "label": "Other operations",
+          "types": [
+            {
+              "code": "game_operations.other",
+              "label": "Other Game Operations Event",
+              "description": "Other game operations issue outside play-by-play.",
+              "default_severity": "low",
+              "breaking_default": false,
+              "pbp_recorded": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "injury_medical",
+      "label": "Injury & Medical",
+      "description": "In-game injuries, medical stoppages and protocol events.",
+      "subcategories": [
+        {
+          "code": "injury",
+          "label": "Injury",
+          "types": [
+            {
+              "code": "injury_medical.injury_event",
+              "label": "Injury Event",
+              "description": "In-game injury or physical issue.",
+              "default_severity": "medium",
+              "breaking_default": true,
+              "pbp_recorded": false
+            }
+          ]
+        },
+        {
+          "code": "protocol",
+          "label": "Medical protocol",
+          "types": [
+            {
+              "code": "injury_medical.concussion_protocol",
+              "label": "Concussion Protocol",
+              "description": "Concussion evaluation or return-to-play protocol event.",
+              "default_severity": "high",
+              "breaking_default": true,
+              "pbp_recorded": false
+            },
+            {
+              "code": "injury_medical.blood_rule",
+              "label": "Blood Rule Stoppage",
+              "description": "Blood-rule cleanup or uniform change stoppage.",
+              "default_severity": "medium",
+              "breaking_default": false,
+              "pbp_recorded": false
+            }
+          ]
+        },
+        {
+          "code": "stoppage",
+          "label": "Medical stoppage",
+          "types": [
+            {
+              "code": "injury_medical.medical_stoppage",
+              "label": "Medical Stoppage",
+              "description": "Medical staff or emergency personnel stoppage.",
+              "default_severity": "high",
+              "breaking_default": true,
+              "pbp_recorded": false
+            }
+          ]
+        },
+        {
+          "code": "other",
+          "label": "Other medical",
+          "types": [
+            {
+              "code": "injury_medical.other",
+              "label": "Other Injury / Medical Event",
+              "description": "Other injury or medical event outside play-by-play.",
+              "default_severity": "low",
+              "breaking_default": false,
+              "pbp_recorded": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "crowd_environment",
+      "label": "Crowd, Venue & Environment",
+      "description": "Fan interference, thrown objects, arena issues and external conditions.",
+      "subcategories": [
+        {
+          "code": "fan_interference",
+          "label": "Fan interference",
+          "types": [
+            {
+              "code": "crowd_environment.fan_interference",
+              "label": "Fan Interference",
+              "description": "Fan reaches onto court/field, interferes with play or enters restricted area.",
+              "default_severity": "medium",
+              "breaking_default": true,
+              "pbp_recorded": false
+            },
+            {
+              "code": "crowd_environment.chant_or_distraction",
+              "label": "Chant / Distraction",
+              "description": "Crowd chant, laser, noise or distraction affecting play.",
+              "default_severity": "low",
+              "breaking_default": false,
+              "pbp_recorded": false
+            }
+          ]
+        },
+        {
+          "code": "objects",
+          "label": "Objects / projectiles",
+          "types": [
+            {
+              "code": "crowd_environment.object_thrown",
+              "label": "Object Thrown on Court",
+              "description": "Object or projectile thrown onto court/field from stands.",
+              "default_severity": "high",
+              "breaking_default": true,
+              "pbp_recorded": false
+            }
+          ]
+        },
+        {
+          "code": "venue",
+          "label": "Venue / facility",
+          "types": [
+            {
+              "code": "crowd_environment.arena_facility_issue",
+              "label": "Arena Facility Issue",
+              "description": "Arena facility failure affecting play or safety (lighting, roof, seating, etc.).",
+              "default_severity": "medium",
+              "breaking_default": true,
+              "pbp_recorded": false
+            }
+          ]
+        },
+        {
+          "code": "external",
+          "label": "External conditions",
+          "types": [
+            {
+              "code": "crowd_environment.weather_external",
+              "label": "Weather / External Condition",
+              "description": "Weather, power outage or external condition affecting the event.",
+              "default_severity": "medium",
+              "breaking_default": true,
+              "pbp_recorded": false
+            }
+          ]
+        },
+        {
+          "code": "other",
+          "label": "Other environment",
+          "types": [
+            {
+              "code": "crowd_environment.other",
+              "label": "Other Crowd / Environment Event",
+              "description": "Other crowd or environment event outside play-by-play.",
+              "default_severity": "low",
+              "breaking_default": false,
+              "pbp_recorded": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "broadcast_technology",
+      "label": "Broadcast & Technology",
+      "description": "Broadcast feed, video board, replay system and technology failures.",
+      "subcategories": [
+        {
+          "code": "feed",
+          "label": "Broadcast feed",
+          "types": [
+            {
+              "code": "broadcast_technology.broadcast_feed_issue",
+              "label": "Broadcast Feed Issue",
+              "description": "Broadcast signal, audio or feed interruption.",
+              "default_severity": "medium",
+              "breaking_default": true,
+              "pbp_recorded": false
+            }
+          ]
+        },
+        {
+          "code": "display",
+          "label": "Display / video board",
+          "types": [
+            {
+              "code": "broadcast_technology.scoreboard_video_issue",
+              "label": "Scoreboard / Video Board Issue",
+              "description": "In-arena scoreboard or video board malfunction.",
+              "default_severity": "low",
+              "breaking_default": false,
+              "pbp_recorded": false
+            }
+          ]
+        },
+        {
+          "code": "system",
+          "label": "Technology system",
+          "types": [
+            {
+              "code": "broadcast_technology.technology_failure",
+              "label": "Technology Failure",
+              "description": "Replay system, timing system or other arena technology failure.",
+              "default_severity": "medium",
+              "breaking_default": true,
+              "pbp_recorded": false
+            }
+          ]
+        },
+        {
+          "code": "other",
+          "label": "Other technology",
+          "types": [
+            {
+              "code": "broadcast_technology.other",
+              "label": "Other Broadcast / Technology Event",
+              "description": "Other broadcast or technology event outside play-by-play.",
+              "default_severity": "low",
+              "breaking_default": false,
+              "pbp_recorded": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "security_safety",
+      "label": "Security & Safety",
+      "description": "Fan incidents, security stoppages, evacuations and threats/emergencies.",
+      "subcategories": [
+        {
+          "code": "incident",
+          "label": "Security incident",
+          "types": [
+            {
+              "code": "security_safety.fan_incident",
+              "label": "Fan / Security Incident",
+              "description": "Fan altercation, ejection, trespass or security incident not captured in play-by-play.",
+              "default_severity": "high",
+              "breaking_default": true,
+              "pbp_recorded": false
+            }
+          ]
+        },
+        {
+          "code": "stoppage",
+          "label": "Security stoppage",
+          "types": [
+            {
+              "code": "security_safety.security_stoppage",
+              "label": "Security Stoppage",
+              "description": "Game stopped or delayed due to security concern.",
+              "default_severity": "high",
+              "breaking_default": true,
+              "pbp_recorded": false
+            }
+          ]
+        },
+        {
+          "code": "emergency",
+          "label": "Emergency",
+          "types": [
+            {
+              "code": "security_safety.evacuation_lockdown",
+              "label": "Evacuation / Lockdown",
+              "description": "Arena evacuation, lockdown or shelter-in-place event.",
+              "default_severity": "critical",
+              "breaking_default": true,
+              "pbp_recorded": false
+            },
+            {
+              "code": "security_safety.threat_or_emergency",
+              "label": "Threat / Emergency",
+              "description": "Bomb threat, fire alarm, security threat or other emergency.",
+              "default_severity": "critical",
+              "breaking_default": true,
+              "pbp_recorded": false
+            }
+          ]
+        },
+        {
+          "code": "other",
+          "label": "Other security",
+          "types": [
+            {
+              "code": "security_safety.other",
+              "label": "Other Security / Safety Event",
+              "description": "Other security or safety event outside play-by-play.",
+              "default_severity": "medium",
+              "breaking_default": false,
+              "pbp_recorded": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "league_administrative",
+      "label": "League & Administrative",
+      "description": "Rule interpretation disputes, eligibility/roster issues, protocol violations and postgame statements.",
+      "subcategories": [
+        {
+          "code": "rules",
+          "label": "Rules",
+          "types": [
+            {
+              "code": "league_administrative.rule_interpretation_dispute",
+              "label": "Rule Interpretation Dispute",
+              "description": "Dispute or confusion over rule application not resolved on court.",
+              "default_severity": "medium",
+              "breaking_default": false,
+              "pbp_recorded": false
+            }
+          ]
+        },
+        {
+          "code": "eligibility",
+          "label": "Eligibility / roster",
+          "types": [
+            {
+              "code": "league_administrative.eligibility_roster_issue",
+              "label": "Eligibility / Roster Issue",
+              "description": "Roster, eligibility or lineup card issue.",
+              "default_severity": "high",
+              "breaking_default": true,
+              "pbp_recorded": false
+            }
+          ]
+        },
+        {
+          "code": "protocol",
+          "label": "Protocol",
+          "types": [
+            {
+              "code": "league_administrative.protocol_violation",
+              "label": "Protocol Violation",
+              "description": "League protocol violation (bench, replay, reporting, etc.).",
+              "default_severity": "medium",
+              "breaking_default": false,
+              "pbp_recorded": false
+            }
+          ]
+        },
+        {
+          "code": "statement",
+          "label": "Postgame statement",
+          "types": [
+            {
+              "code": "league_administrative.postgame_statement",
+              "label": "Postgame Statement / Clarification",
+              "description": "Official postgame statement, clarification or correction.",
+              "default_severity": "info",
+              "breaking_default": false,
+              "pbp_recorded": false
+            }
+          ]
+        },
+        {
+          "code": "other",
+          "label": "Other administrative",
+          "types": [
+            {
+              "code": "league_administrative.other",
+              "label": "Other League / Administrative Event",
+              "description": "Other league or administrative event outside play-by-play.",
+              "default_severity": "low",
+              "breaking_default": false,
+              "pbp_recorded": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "other",
+      "label": "Other",
+      "description": "Catch-all category for uncategorized PBP-external events.",
+      "subcategories": [
+        {
+          "code": "misc",
+          "label": "Miscellaneous",
+          "types": [
+            {
+              "code": "other.misc",
+              "label": "Miscellaneous Event",
+              "description": "Other PBP-unrecorded event that does not fit a more specific category.",
+              "default_severity": "low",
+              "breaking_default": false,
+              "pbp_recorded": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
